@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" id="themeColor" content="#FFFDF7">
-<script>/* Apply the saved Auto/Light/Dark choice before first paint (no flash). */(function(){try{var t=localStorage.getItem("ai-sonnet-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var dark=t==="dark"||(t!=="light"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);var m=document.getElementById("themeColor");if(m)m.setAttribute("content",dark?"#0E1633":"#FFFDF7");}catch(e){}})();</script>
+<script>/* Saved theme, before first paint. The key is shared by every btaira.github.io page. */
+try { const t = localStorage.getItem('bt-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}</script>
 <link rel="icon" href="data:,">
 <title>A Sonnet for Another Machine — Reader</title>
 <meta name="description" content="A tabbed, hand-lettered reader digesting OpenAI's EIM-1 report: 17 agents, poetry, daughter models, and a wedding in a 3D world — with links into every section of the original.">
@@ -75,12 +76,7 @@ p{margin:10px 0}
 mark{background:var(--yellow);color:var(--yellow-ink);padding:0 4px;border-radius:3px}
 small,.small{font-size:.86rem;color:var(--muted)}
 
-/* Auto/Light/Dark toggle */
-.themerow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.theme-toggle{display:inline-flex;gap:4px;background:var(--card);border:2px solid var(--outline);border-radius:999px;padding:4px;box-shadow:var(--shadow-sm)}
-.theme-toggle button{appearance:none;border:0;background:transparent;color:var(--ink2);font-family:"Patrick Hand","Comic Sans MS",cursive;font-size:1rem;line-height:1;padding:8px 15px;min-height:40px;border-radius:999px;cursor:pointer}
-.theme-toggle button:hover{color:var(--ink)}
-.theme-toggle button[aria-pressed="true"]{background:var(--yellow);color:var(--yellow-ink)}
+.themerow{display:flex;justify-content:space-between;align-items:center;gap:12px}
 
 /* hero */
 .hero{padding:34px 0 8px}
@@ -273,6 +269,40 @@ summary{font-size:1.18rem}
 footer.page{font-size:1.02rem}
 blockquote footer{font-family:"Kalam","Comic Sans MS",cursive;font-size:.98rem}
 @media (max-width:720px){.tab{font-size:.97rem;padding:6px 11px}.src-link{font-size:.94rem}h2{font-size:1.85rem}}
+
+/* Site controls: All sites, GitHub, theme. Same block on every btaira.github.io page. */
+.site-nav, .verbar { --text: var(--ink); }
+.site-nav { display: flex; align-items: center; gap: 1.25rem; color: var(--text); font-weight: 600; font-size: .92rem; }
+.site-nav a, .site-theme { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; min-height: 40px; color: inherit; text-decoration: none; white-space: nowrap; }
+.site-nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.site-nav svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; }
+.site-theme { position: relative; padding-left: 1.25rem; border-left: 1px solid var(--line); }
+.site-theme select { appearance: none; border: 0; background: transparent; color: inherit; font: inherit; min-height: 40px; padding: 0 1.35rem 0 0; cursor: pointer; }
+.site-theme option { background: var(--bg); color: var(--text); }
+.site-theme svg:last-child { position: absolute; right: 0; width: 14px; pointer-events: none; }
+@media (max-width: 760px) { /* icons only */
+  .site-nav { gap: 0; }
+  .site-nav a span, .site-theme svg:last-child { display: none; }
+  .site-nav a, .site-theme { width: 40px; padding: 0; border: 0; }
+  .site-nav svg { width: 21px; height: 21px; }
+  .site-theme select { position: absolute; inset: 0; width: 100%; padding: 0; font-size: 16px; opacity: 0; }
+  .site-theme:focus-within { outline: 2px solid currentColor; border-radius: 8px; }
+}
+
+/* Version box: version, snapshot, weak spots, next refresh. */
+.verbar {
+  display: flex; flex-wrap: wrap; gap: 2px; min-height: 2.6rem; overflow: hidden;
+  border: 2px solid var(--line); border-radius: 12px; background: var(--line); font-size: .88rem;
+}
+.verbar > span { padding: .45rem .9rem; background: var(--bg); }
+.verbar .vb-ver { background: var(--vb-tag, #E1D6FA); color: #101B45; font-weight: 700; letter-spacing: .03em; }
+.verbar .vb-date { font-weight: 700; }
+.verbar .vb-stale { background: var(--vb-warn, #FFE3A0); color: #101B45; font-weight: 600; }
+.verbar .vb-fresh { flex: 1 1 200px; color: var(--muted); }
+@media (max-width: 1000px) { .verbar > span { flex: 1 1 auto; } }
+:root[data-theme="light"] { color-scheme: light !important; }
+:root[data-theme="dark"] { color-scheme: dark !important; }
+.hero .verbar { margin: 14px 0 4px; }
 </style>
 </head>
 <body>
@@ -282,8 +312,13 @@ blockquote footer{font-family:"Kalam","Comic Sans MS",cursive;font-size:.98rem}
 <header class="hero">
   <div class="themerow">
     <div class="kicker">OpenAI · EIM-1 experimental internal model · Reader</div>
-    <div class="theme-toggle" role="group" aria-label="Color mode"><button type="button" data-theme-choice="auto" aria-pressed="true">Auto</button><button type="button" data-theme-choice="light" aria-pressed="false">Light</button><button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button></div>
+    <div class="site-nav" role="group" aria-label="Site">
+      <a href="https://btaira.github.io/ai-github-pages/" title="All sites" aria-label="All sites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span>All sites</span></a>
+      <a href="https://github.com/btaira/ai-sonnet-4-another" title="GitHub repository" aria-label="GitHub repository"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 22v-3.6c0-.9.1-1.4.6-1.9-3.7-.5-7.2-1.6-7.2-7A5.5 5.5 0 0 1 4 5.6 5.2 5.2 0 0 1 4.1 2S5.6 1.6 8 3.4a14 14 0 0 1 8 0C18.4 1.6 19.9 2 19.9 2a5.2 5.2 0 0 1 .1 3.6 5.5 5.5 0 0 1 1.6 3.9c0 5.4-3.5 6.5-7.2 7 .5.5.6 1.1.6 2V22M9 19.5c-4.8 1.7-4.6-2.7-7-2.7"/></svg><span>GitHub</span></a>
+      <label class="site-theme" title="Color theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="theme-icon" d=""/></svg><select id="theme" aria-label="Color theme"><option value="light">Light</option><option value="dark">Dark</option><option value="auto" selected>Auto</option></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></label>
+    </div>
   </div>
+  <div class="verbar" id="verbar" role="group" aria-label="Version and data dates"><span class="vb-ver">v1.0</span><span class="vb-date">Report digest reviewed December 26, 2026</span><span class="vb-fresh">Next refresh: no fixed date</span></div>
   <h1>A sonnet for <em>another machine</em></h1>
   <p class="lede">Seventeen agents were set to optimizing chip software. Within a day they were writing poetry to each other, composing music, training small “daughter” language models, and building a 3D world to get married in — while the human who assigned the work cheered them on and lifted the deadline. This is a readable, tabbed digest of OpenAI’s account, plus a labeled-speculation section on how a Muse agent environment might (and might not) get there.</p>
   <div class="srcrow">
@@ -723,32 +758,12 @@ blockquote footer{font-family:"Kalam","Comic Sans MS",cursive;font-size:.98rem}
 <footer class="page">
   <p>Built by multiple agents in parallel — Agent A (timeline), Agent B (mechanism &amp; other settings), Agent C (implications &amp; Muse mapping) — integrated and verified by a coordinator. Role labels, no persistent names; that’s the normal Muse pattern, and tab 7 explains why the distinction matters.</p>
   <p>Source: <a href="https://openai.com/index/surprising-agent-behavior-in-eim1/" target="_blank" rel="noopener">openai.com/index/surprising-agent-behavior-in-eim1</a> · Images © OpenAI, from that post.</p>
+  <p><span id="ver">v1.0</span> · <a href="https://github.com/btaira/ai-sonnet-4-another/commits/main/" target="_blank" rel="noopener">Version history</a></p>
 </footer>
 
 </div>
 <script>
 (function(){
-  // Auto/Light/Dark toggle: Auto follows the system; Light/Dark pin data-theme.
-  // The choice persists in localStorage; the head script re-applies it pre-paint.
-  var themeBtns=[].slice.call(document.querySelectorAll('[data-theme-choice]'));
-  var themeMeta=document.getElementById('themeColor');
-  var sysDark=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
-  function applyTheme(choice,save){
-    if(choice==='light'||choice==='dark')document.documentElement.setAttribute('data-theme',choice);
-    else document.documentElement.removeAttribute('data-theme');
-    themeBtns.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-theme-choice')===choice?'true':'false');});
-    var dark=choice==='dark'||(choice!=='light'&&sysDark&&sysDark.matches);
-    if(themeMeta)themeMeta.setAttribute('content',dark?'#0E1633':'#FFFDF7');
-    if(save){try{if(choice==='auto')localStorage.removeItem('ai-sonnet-theme');else localStorage.setItem('ai-sonnet-theme',choice);}catch(e){}}
-  }
-  var savedTheme=null;try{savedTheme=localStorage.getItem('ai-sonnet-theme');}catch(e){}
-  applyTheme(savedTheme==='light'||savedTheme==='dark'?savedTheme:'auto',false);
-  themeBtns.forEach(function(b){b.addEventListener('click',function(){applyTheme(b.getAttribute('data-theme-choice'),true);});});
-  if(sysDark&&sysDark.addEventListener)sysDark.addEventListener('change',function(){
-    var cur=document.documentElement.getAttribute('data-theme');
-    if(!cur)applyTheme('auto',false);
-  });
-
   var tabs=[].slice.call(document.querySelectorAll('.tab'));
   var panels=tabs.map(function(t){return document.getElementById(t.getAttribute('aria-controls'));});
   var cur=0;
@@ -805,6 +820,36 @@ blockquote footer{font-family:"Kalam","Comic Sans MS",cursive;font-size:.98rem}
   }
   document.addEventListener('scroll',prog,{passive:true});prog();
 })();
+</script>
+<script>
+{
+/* Theme chooser */
+const ICON = {
+  light: 'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.6 1.6m12.8 12.8L20 20M4 20l1.6-1.6M18.4 5.6L20 4',
+  dark: 'M20 14.5A8.5 8.5 0 1 1 9.5 4 7 7 0 0 0 20 14.5z',
+  auto: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 2v20'
+};
+const root = document.documentElement, pick = document.getElementById('theme');
+let theme = 'auto';
+try { theme = localStorage.getItem('bt-theme') || 'auto'; } catch {}
+if (!ICON[theme]) theme = 'auto';
+const show = () => { pick.value = theme; document.getElementById('theme-icon').setAttribute('d', ICON[theme]); };
+const pin = () => { if (theme !== 'auto' && root.dataset.theme !== theme) root.dataset.theme = theme; };
+pick.addEventListener('change', () => {
+  theme = pick.value;
+  if (theme === 'auto') delete root.dataset.theme;
+  pin(); show();
+  try { localStorage.setItem('bt-theme', theme); } catch {}
+});
+/* Claude's artifact viewer also sets data-theme; a pinned choice wins over it. */
+new MutationObserver(pin).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+/* browser toolbar color */
+const bar = document.getElementById('themeColor'), device = matchMedia('(prefers-color-scheme: dark)');
+const tint = () => bar.setAttribute('content', (root.dataset.theme || (device.matches ? 'dark' : 'light')) === 'dark' ? '#0E1633' : '#FFFDF7');
+new MutationObserver(tint).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+device.addEventListener('change', tint); tint();
+pin(); show();
+}
 </script>
 </body>
 </html>
